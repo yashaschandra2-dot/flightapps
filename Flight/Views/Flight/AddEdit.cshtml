@@ -1,0 +1,61 @@
+@model Flight.Models.Flight
+
+@{
+    var actionName = ViewContext.RouteData.Values["action"]?.ToString();
+    bool isEdit = actionName == "Edit";
+    ViewData["Title"] = isEdit ? "Edit Flight" : "Add Flight";
+}
+
+<h2>@ViewData["Title"]</h2>
+
+<form asp-action="@(isEdit ? "Edit" : "Add")" method="post">
+    <div class="mb-3">
+        <label asp-for="FlightNumber" class="form-label"></label>
+
+        @if (isEdit)
+        {
+            <input asp-for="FlightNumber" class="form-control" readonly />
+        }
+        else
+        {
+            <input asp-for="FlightNumber" class="form-control" />
+        }
+
+        <span asp-validation-for="FlightNumber" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="From" class="form-label"></label>
+        <select asp-for="From" class="form-select" asp-items="ViewBag.FromList">
+            <option value="">-- Select --</option>
+        </select>
+        <span asp-validation-for="From" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="To" class="form-label"></label>
+        <select asp-for="To" class="form-select" asp-items="ViewBag.ToList">
+            <option value="">-- Select --</option>
+        </select>
+        <span asp-validation-for="To" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Date" class="form-label"></label>
+        <input asp-for="Date" class="form-control" type="date" />
+        <span asp-validation-for="Date" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Price" class="form-label"></label>
+        <input asp-for="Price" class="form-control" />
+        <span asp-validation-for="Price" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-success">Save</button>
+    <a asp-controller="Flight" asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

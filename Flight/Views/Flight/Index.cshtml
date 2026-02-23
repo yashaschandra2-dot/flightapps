@@ -1,0 +1,40 @@
+﻿@model List<Flight.Models.Flight>
+
+@{
+    ViewData["Title"] = "Flights";
+}
+
+<h2>Flights</h2>
+
+<p>
+    <a asp-controller="Flight" asp-action="Add" class="btn btn-primary">Add Flight</a>
+</p>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Flight #</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Date</th>
+            <th>Price</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var f in Model)
+    {
+        <tr>
+            <td>@f.FlightNumber</td>
+            <td>@f.From</td>
+            <td>@f.To</td>
+            <td>@f.Date.ToString("yyyy-MM-dd")</td>
+            <td>@f.Price</td>
+            <td>
+                <a asp-controller="Flight" asp-action="Edit" asp-route-id="@f.FlightNumber" class="btn btn-sm btn-warning">Edit</a>
+                <a asp-controller="Flight" asp-action="Delete" asp-route-id="@f.FlightNumber" class="btn btn-sm btn-danger">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
